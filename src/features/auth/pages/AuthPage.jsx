@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { LoginFrom } from "../components/LoginFrom"
+import { LoginForm } from "../components/LoginForm"
 import { ForgotPasswordForm } from "../components/ForgotPasswordForm"
  
 export const AuthPage = () => {
@@ -32,7 +32,7 @@ export const AuthPage = () => {
                         }}
                     />
                 ) : (
-                    <LoginFrom onForgot={() => SetIsForgot(true)} />
+                    <LoginForm onForgot={() => SetIsForgot(true)} />
                 )}
  
             </div>

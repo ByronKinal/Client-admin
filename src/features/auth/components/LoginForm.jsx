@@ -1,6 +1,16 @@
-export const LoginFrom = ({ onForgot }) => {
+import { useForm }  from 'react-hook-form'
+ 
+export const LoginForm = ({ onForgot }) => {
+ 
+    const { register, handleSubmit, formState: { errors }} = useForm();
+ 
+    const onSubmit = (data) => {
+        //Mandar informacion al backend para iniciar sesion
+        console.log(data);
+    }
+ 
     return (
-        <form action="" className="space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
                 <label
                     htmlFor="emailOrUsername"
@@ -13,8 +23,18 @@ export const LoginFrom = ({ onForgot }) => {
                     type="text"
                     placeholder="correo@ejemplo.com o nombre de usuario"
                     className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    {...register("emailOrUsername", {
+                        required: "Este campo es obligatorio"
+                    })}
                 />
+ 
+                {errors.emailOrUsername && (
+                    <p>
+                        {errors.emailOrUsername.message}
+                    </p>
+                )}
             </div>
+ 
             <div>
                 <label htmlFor="password"
                     className="block text-sm font-medium text-gray-800 mb-1.5"
@@ -26,7 +46,16 @@ export const LoginFrom = ({ onForgot }) => {
                     type="password"
                     placeholder="•••••••••"
                     className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    {...register("password",{
+                        required: "la contraseña es obligatoria"
+                    })}
                 />
+ 
+                {errors.password && (
+                    <p>
+                        {errors.password.message}
+                    </p>
+                )}
             </div>
             <button
                 type="submit"
@@ -47,3 +76,4 @@ export const LoginFrom = ({ onForgot }) => {
         </form>
     )
 }
+ 
